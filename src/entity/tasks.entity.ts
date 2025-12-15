@@ -4,6 +4,7 @@ import {
   Column,
   ManyToOne,
   BaseEntity,
+  JoinColumn,
 } from "typeorm";
 import { Users } from "./users.entity";
 
@@ -37,6 +38,10 @@ export class Task extends BaseEntity {
   @Column({ default: false })
   completed: boolean;
 
+  @Column({ type: 'string'})
+  user_id: string
+
   @ManyToOne(() => Users, (user) => user.tasks, { onDelete: "CASCADE" })
+  @JoinColumn({ name: "user_id" })
   user: Users;
 }

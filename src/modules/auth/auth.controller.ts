@@ -9,14 +9,14 @@ import { JwtAuthGuard } from './guard/auth.guard';
 export class AuthController {
   constructor(private readonly authService: AuthService, private readonly jwtService: JwtService) {}
 
-  @Post('/register')
+  @Post('/')
   async create(@Body() createAuthDto: CreateAuthDto) {
     return await this.authService.create(createAuthDto);
   }
 
   @Post('/login')
-  async login(@Body() loginDto: { user_name: string; password: string }, @Res({ passthrough: true }) res) {
-    const result = await this.authService.login(loginDto.user_name, loginDto.password);
+  async login(@Body() loginDto: { username: string; password: string }, @Res({ passthrough: true }) res) {
+    const result = await this.authService.login(loginDto.username, loginDto.password);
     if (result && result.token) {
       console.log('Setting cookie with token:', result.token);
       

@@ -15,10 +15,10 @@ export class AuthService {
   ) {}
   async create(createAuthDto: CreateAuthDto) {
     const existingUser = await this.userRepository.findOne({
-      where: { user_name: createAuthDto.user_name },
+      where: { username: createAuthDto.username },
     });
     if (existingUser) {
-      throw new ConflictException(`Users with email ${createAuthDto.user_name} already exists`);
+      throw new ConflictException(`Users with email ${createAuthDto.username} already exists`);
     }
     if (!createAuthDto.password) {
       throw new ConflictException('Password is required');
@@ -31,11 +31,11 @@ export class AuthService {
     });
     await this.userRepository.save(newUser);
     return {
-      "user_name": newUser.user_name, 
+      "username": newUser.username, 
     }
   }
-  async login(user_name: string, password: string) {
-    const user = await this.userRepository.findOne({ where: { user_name } });
+  async login(username: string, password: string) {
+    const user = await this.userRepository.findOne({ where: { username } });
     if (!user) {
       throw new UnauthorizedException('Invalid Username or Password');
     }
@@ -44,10 +44,10 @@ export class AuthService {
       throw new UnauthorizedException('Invalid Username or Password');
     }
     // Generate a JWT token
-    const payload = { sub: user.user_id, user_name: user.user_name };
+    const payload = { sub: user.user_id, username: user.username };
     const token = await this.jwtService.signAsync(payload);
     let res = {
-      user_name: user.user_name,
+      username: user.username,
       token: token,
     };
     return res;

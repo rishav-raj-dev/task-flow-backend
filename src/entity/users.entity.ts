@@ -8,7 +8,7 @@ export class Users extends BaseEntity {
     user_id: string;
 
     @Column("varchar", { length: 255, unique: true })
-    user_name: string;
+    username: string;
 
     @Column("varchar", { length: 255 })
     password: string;
