@@ -8,7 +8,7 @@ export const getDBConfig = (
 
   const dbCredentials = {
     local: {
-      username: configService.get<string>('DB_USERNAME', 'postgres'),
+      username: configService.get<string>('DB_USER', 'postgres'),
       password: configService.get<string>('DB_PASSWORD'),
       database: configService.get<string>('DB_NAME', 'wms_gtp'),
       ssl: configService.get<string>('DB_SSL', 'false') === 'true', // Optional SSL configuration
