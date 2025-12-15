@@ -14,6 +14,7 @@ export class TasksService {
   ) {}
 
   async createTask(createTaskDto: CreateTaskDto, user: Users): Promise<Task> {
+    console.log('Creating task for user:', user.user_id);
     const newTask = this.taskRepository.create({
       title: createTaskDto.title,
       description: createTaskDto.description || undefined,

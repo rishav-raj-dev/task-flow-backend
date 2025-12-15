@@ -16,6 +16,8 @@ export class TasksController {
     if (!req.user) {
       throw new Error('User not found in request');
     }
+    console.log('User in request:', req.user);
+    console.log('CreateTaskDto:', createTaskDto);
     return await this.tasksService.createTask(createTaskDto, req.user);
   }
 

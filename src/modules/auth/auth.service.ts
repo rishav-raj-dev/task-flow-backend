@@ -44,10 +44,11 @@ export class AuthService {
       throw new UnauthorizedException('Invalid Username or Password');
     }
     // Generate a JWT token
-    const payload = { sub: user.user_id, username: user.username };
+    const payload = { user_id: user.user_id, username: user.username };
     const token = await this.jwtService.signAsync(payload);
     let res = {
       username: user.username,
+      user_id: user.user_id,
       token: token,
     };
     return res;

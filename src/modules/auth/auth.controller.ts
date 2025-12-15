@@ -37,7 +37,7 @@ export class AuthController {
     return { message: 'Logged out successfully' };
   }
 
-  @Post('/verify')
+  @Get('/auth-verify')
   @UseGuards(JwtAuthGuard)
   async verify(@Req() req) {
     
