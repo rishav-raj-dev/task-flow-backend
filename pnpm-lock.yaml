@@ -38,6 +38,9 @@ importers:
       schedule:
         specifier: ^0.5.0
         version: 0.5.0
+      typeorm:
+        specifier: ^0.3.28
+        version: 0.3.28(pg@8.16.3)(ts-node@10.9.2(@types/node@22.19.3)(typescript@5.9.3))
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3.2.0
