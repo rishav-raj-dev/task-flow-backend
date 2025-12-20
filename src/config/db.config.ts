@@ -11,7 +11,7 @@ export const getDBConfig = (
       username: configService.get<string>('DB_USER', 'postgres'),
       password: configService.get<string>('DB_PASSWORD'),
       database: configService.get<string>('DB_NAME', 'wms_gtp'),
-      ssl: configService.get<string>('DB_SSL', 'false') == 'true', // Optional SSL configuration
+      ssl: configService.get<string>('DB_SSL', 'false') === 'true' ? { rejectUnauthorized: false } : false,
     },
   };
 
@@ -22,7 +22,7 @@ export const getDBConfig = (
     username: dbCredentials[dbEnv]?.username || dbCredentials.local.username,
     password: dbCredentials[dbEnv]?.password || dbCredentials.local.password,
     database: dbCredentials[dbEnv]?.database || dbCredentials.local.database,
-    ssl: dbCredentials[dbEnv]?.ssl || false,
+    ssl: dbCredentials[dbEnv]?.ssl || (process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false),
     entities: [__dirname + '/../**/*.entity{.ts,.js}'],
     synchronize: true,
     logging: false,
